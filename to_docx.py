@@ -177,6 +177,21 @@ NAME_STOP = {"le", "la", "les", "the", "chief", "justice", "juge", "juges", "en"
              "c", "cj", "of", "court", "cour", "per"}
 
 
+def _reasons_of(names: str, lang: str) -> str:
+    """"Reasons of Kasirer J." / "Motifs du juge Kasirer" (French contracts
+    de + le / les: "Le juge ..." -> "du juge ...", "Les juges ..." -> "des juges ...")."""
+    names = re.sub(r"\s+", " ", names).strip()
+    if lang != "fr":
+        return f"Reasons of {names}"
+    for art, contr in (("Les ", "des "), ("Le ", "du "), ("La ", "de la ")):
+        if names.startswith(art):
+            return f"Motifs {contr}{names[len(art):]}"
+    return f"Motifs de {names}"
+
+
+PANEL_RE = re.compile(r"^\s*(?:Coram|Present|Présents?|Présentes?)\s*:\s*", re.I)
+
+
 def _kind_from_label(label: str) -> str | None:
     lab = label.lower()
     if re.search(r"dissent|dissiden", lab):
@@ -282,7 +297,9 @@ def mark_reasons(soup: BeautifulSoup) -> list[str]:
                     break
                 if prev.name == "p" and starts_re.match(prev.get_text(" ", strip=True)):
                     node = prev
-            sets.append((node, tds[1].get_text(" ", strip=True), _kind_from_label(label)))
+            court_label = RANGE_RE.sub("", label).strip(" :\u00a0")
+            sets.append((node, tds[1].get_text(" ", strip=True), _kind_from_label(label),
+                         court_label))
     else:
         prev_line = None
         for p in lines:
@@ -294,23 +311,43 @@ def mark_reasons(soup: BeautifulSoup) -> list[str]:
             names = _reasons_line_names(text) or _author_after(p)
             kind = "majority" if re.match(r"^(The\s+judgment\s+of|Le\s+jugement\s+de)", text,
                                           re.I) else None
-            sets.append((p, names, kind))
+            sets.append((p, names, kind, None))
+
+    # Is any set of reasons signed by a majority of the panel? If not (several
+    # separate reasons, as in a fractured decision), nothing is called "Majority".
+    panel_line = next((t for t in front if PANEL_RE.match(t)), "")
+    panel = len(set(_surnames(PANEL_RE.sub("", panel_line))))
+    counts = [len(set(_surnames(n))) for _, n, _, _ in sets]
+    no_majority = panel > 0 and len(sets) > 1 and not any(2 * c > panel for c in counts)
 
     headers = []
-    for i, (node, names, kind) in enumerate(sets):
-        if kind is None:
+    for i, (node, names, kind, court_label) in enumerate(sets):
+        label_text = None
+        if no_majority:
+            # no overall majority: "Reasons of ..." for every set, no kind
+            # (the headnote's "dissenting in part" lines are issue by issue)
+            headers.append(_reasons_of(names, lang))
+            marker = soup.new_tag("div", attrs={"custom-style": "Reasons Start"})
+            mp = soup.new_tag("p")
+            mp.string = headers[-1]
+            marker.append(mp)
+            node.insert_before(marker)
+            continue
+        if kind is None and label_text is None:
             lead = (_surnames(names) or [""])[0]
             if lead in dissent:
                 kind = dissent[lead]
             elif i == 0:
                 kind = "lead"
-            elif any(k == "majority" for _, _, k in sets[:i]) or sets[0][2] in ("majority", "lead"):
+            elif no_majority or any(k == "majority" for _, _, k, _ in sets[:i]) \
+                    or sets[0][2] in ("majority", "lead"):
                 kind = "concurring"
         if kind == "majority" and len(sets) == 1:
             kind = "unanimous"
         names = re.sub(r"\s+", " ", names).strip()
         colon = " :" if lang == "fr" else ":"      # French puts a space before the colon
-        headers.append(f"{words[kind]}{colon} {names}" if kind else names)
+        word = label_text or (words[kind] if kind else None)
+        headers.append(f"{word}{colon} {names}" if word else names)
         marker = soup.new_tag("div", attrs={"custom-style": "Reasons Start"})
         mp = soup.new_tag("p")
         mp.string = headers[-1]
