@@ -1319,40 +1319,35 @@ def verify(before: dict[str, str], after_root: Tag) -> list[str]:
 # --------------------------------------------------------------------------
 
 DEFAULT_CSS = """
-/* Mirrors the Word layout produced by to_docx.py */
-@page { size: letter; margin: 1.9cm 2.54cm; }
-body { font-family: Garamond, "EB Garamond", "Times New Roman", serif; font-size: 11pt;
-       line-height: 1.15; color: #000; max-width: 52em; margin: 0 auto; padding: 1em; }
-p { margin: 8pt 0; text-align: justify; hyphens: auto; }
-h1, h2, h3, h4, h5 { font-size: 11pt; color: #000; text-align: justify; margin: 10pt 0 0;
-                     break-after: avoid; page-break-after: avoid; }
-/* heading levels, same as to_docx.py: bold / bold italic / italic / italic */
+/* Single-column reading layout (the Word file keeps its two columns) */
+body { font-family: Garamond, "EB Garamond", Georgia, "Times New Roman", serif; font-size: 18px;
+       line-height: 1.5; color: #1a1a1a; background: #fff; max-width: 34em;   /* ~70 characters */
+       margin: 0 auto; padding: 2.5em 1.25em 4em; }
+p { margin: 0 0 .75em; text-align: left; hyphens: auto; -webkit-hyphens: auto; }
+h1.title { font-size: 1.5em; line-height: 1.25; text-align: center; margin: 0 0 1em; }
+h2, h3, h4, h5 { font-size: 1em; line-height: 1.35; margin: 1.75em 0 .5em; color: #000;
+                 break-after: avoid; page-break-after: avoid; }
+/* heading levels, same as the Word file: bold / bold italic / italic / italic */
 h2 { font-weight: bold; font-style: normal; }
 h3 { font-weight: bold; font-style: italic; }
 h4, h5 { font-weight: normal; font-style: italic; }
-.para-num { font-weight: bold; margin-right: .3em; }
-p.quote, p.statute-text { font-size: 10pt; margin-left: .5cm; margin-right: 0; }
-p.judge { font-style: italic; }
-.sc { font-variant: normal; }   /* Word output drops these small caps too */
-h1.title { font-size: 11pt; text-align: center; margin: 0 0 8pt; }
+p.para { position: relative; }
+.para-num { position: absolute; left: -3.2em; width: 2.8em; text-align: right; font-weight: bold; }
+p.quote, p.statute-text { font-size: .94em; margin-left: 2em; margin-right: 2em; }
+p.judge { font-weight: bold; }
+.sc { font-variant: normal; }
 
-/* cover page: 10 pt, parties centred with their role directly below */
-p.center { text-align: center; font-size: 10pt; }
+/* cover: parties centred with their role directly below */
+p.center { text-align: center; }
 p.cover-party { margin-bottom: 0; }
 p.cover-role { margin-top: 0; }
-p.lower-court { font-size: 10pt; font-style: italic; font-variant: small-caps;
-                text-align: left; margin-top: 0; }
-table.cover { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 10pt; }
-table.cover td { width: 50%; vertical-align: top; padding: 0 .25cm 0 0; }
-table.cover td p { text-align: left; margin: 0; }
-table.cover.reasons { margin-bottom: 12pt; }
+p.lower-court { font-variant: small-caps; font-style: italic; margin-top: 1.5em; }
+table.cover { width: 100%; border-collapse: collapse; font-size: .9em; margin: 1em 0; }
+table.cover td { vertical-align: top; padding: .2em .75em .2em 0; }
+table.cover td p { margin: 0; text-align: left; }
 
-/* judgment in two columns */
-div.judgment { column-count: 2; column-gap: 1.25cm; }
-div.judgment h2, div.judgment h3, div.judgment h4, div.judgment h5 { break-inside: avoid; }
-
-hr { border: 0; border-top: 1px solid #555; width: 33%; margin: 2em 0 .5em; }
-div.footnote p { font-size: 9pt; }
+hr { border: 0; border-top: 1px solid #999; width: 33%; margin: 2.5em 0 1em; }
+div.footnote p { font-size: .85em; }
 .fn-ref { font-size: 75%; }
 
 /* ---- Legal reference tagging (all colours: luminance <= 0.183 on white) ---- */
@@ -1361,10 +1356,12 @@ div.footnote p { font-size: 9pt; }
 .statute.treaty { color: #6b3fa0; }
 .provision { color: #2e6b30; font-weight: bold; }
 
-@media screen and (max-width: 50em) { div.judgment { column-count: 1; } }
+/* narrow screens: paragraph numbers back in the line */
+@media screen and (max-width: 42em) { .para-num { position: static; margin-right: .4em; } }
 @media print {
-  body { max-width: none; padding: 0; }
-  p { orphans: 3; widows: 3; }
+  @page { size: letter; margin: 2cm 2.5cm; }
+  body { font-size: 11pt; max-width: none; padding: 0; }
+  p { text-align: justify; orphans: 3; widows: 3; }
 }
 """
 
@@ -1452,8 +1449,20 @@ def build_output(title: str, content: Tag, css: str | None, css_href: str | None
     return html
 
 
+def tag_css(colour: bool = True, bold: bool = True) -> str:
+    """CSS that switches off the colour and/or bold of tagged case names,
+    statutes and provisions (empty when both stay on)."""
+    sel = ".case-name, .statute, .statute.treaty, .provision"
+    out = []
+    if not colour:
+        out.append(f"{sel} {{ color: inherit; }}")
+    if not bold:
+        out.append(f"{sel} {{ font-weight: inherit; }}")
+    return ("\n/* tagging options */\n" + "\n".join(out) + "\n") if out else ""
+
+
 def clean(html: str, css: str | None = DEFAULT_CSS, css_href: str | None = None,
-          full_front_matter: bool = False
+          full_front_matter: bool = False, colour: bool = True, bold: bool = True
           ) -> tuple[str, list[str], list[str]]:
     try:
         soup = BeautifulSoup(html, "lxml")
@@ -1526,6 +1535,8 @@ def clean(html: str, css: str | None = DEFAULT_CSS, css_href: str | None = None,
     container = soup.new_tag("div")
     for child in list(root.contents):
         container.append(child.extract())
+    if css:
+        css += tag_css(colour, bold)
     return build_output(title, container, css, css_href, lang), log, problems
 
 
@@ -1540,6 +1551,10 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--no-css", action="store_true", help="output without any stylesheet")
     ap.add_argument("--full-front-matter", action="store_true",
                     help="keep interveners on the cover, the repeated style of cause and catchwords")
+    ap.add_argument("--no-colour", action="store_true",
+                    help="tagged case names, statutes and provisions in the text colour")
+    ap.add_argument("--no-bold", action="store_true",
+                    help="tagged case names, statutes and provisions not in bold")
     ap.add_argument("-q", "--quiet", action="store_true")
     args = ap.parse_args(argv)
 
@@ -1553,7 +1568,8 @@ def main(argv: list[str] | None = None) -> int:
     for src in args.inputs:
         html = src.read_text(encoding="utf-8", errors="replace")
         result, log, problems = clean(html, css=css, css_href=args.css_link,
-                                      full_front_matter=args.full_front_matter)
+                                      full_front_matter=args.full_front_matter,
+                                      colour=not args.no_colour, bold=not args.no_bold)
         if args.output:
             dest = args.output
         else:

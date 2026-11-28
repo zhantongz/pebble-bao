@@ -227,13 +227,14 @@ def _file_stem(title: str, text: str) -> str:
     return (name[:120] or "judgment").rstrip(" .")
 
 
-def convert_html(raw: str, full_front_matter: bool) -> dict:
+def convert_html(raw: str, full_front_matter: bool, colour: bool = True, bold: bool = True) -> dict:
     _cleanup()
     job = uuid.uuid4().hex
     folder = WORK / job
     folder.mkdir()
 
-    clean_html, log, problems = scc_clean.clean(raw, full_front_matter=full_front_matter)
+    clean_html, log, problems = scc_clean.clean(raw, full_front_matter=full_front_matter,
+                                                colour=colour, bold=bold)
     title_m = re.search(r"<title>(.*?)</title>", clean_html, re.S)
     title = htmllib.unescape(title_m.group(1)).strip() if title_m else "Judgment"
     stem = _file_stem(title, clean_html)
@@ -242,7 +243,7 @@ def convert_html(raw: str, full_front_matter: bool) -> dict:
     docx_path = folder / f"{stem}.docx"
     html_path.write_text(clean_html, encoding="utf-8")
     with _lock, redirect_stdout(io.StringIO()):
-        to_docx.convert(html_path, docx_path, quiet=True)
+        to_docx.convert(html_path, docx_path, quiet=True, colour=colour, bold=bold)
 
     return {"job": job, "title": title, "stem": stem, "log": log, "problems": problems}
 
@@ -259,6 +260,8 @@ def index():
 @app.post("/convert")
 def convert():
     full = request.form.get("full_front_matter") in ("1", "on", "true")
+    colour = request.form.get("colour", "1") not in ("0", "off", "false")
+    bold = request.form.get("bold", "1") not in ("0", "off", "false")
     wants_json = request.accept_mimetypes.best == "application/json"
     try:
         pages: list[str] = []
@@ -271,7 +274,7 @@ def convert():
             pages.append(request.form["html"])
         if not pages:
             raise ValueError("No page received.")
-        res = convert_html(pick_decision(pages), full)
+        res = convert_html(pick_decision(pages), full, colour, bold)
     except Exception as exc:  # report, don't crash the server
         msg = str(exc) if isinstance(exc, ValueError) else f"Conversion failed: {exc}"
         return (jsonify(error=msg), 422) if wants_json else (result_page(error=msg), 422)
@@ -356,6 +359,10 @@ async function convertForm(fd, statusEl, label){
   statusEl.innerHTML = 'Converting' + (label ? ' <em>' + esc(label) + '</em>' : '') + '…';
   if (document.getElementById('full') && document.getElementById('full').checked) fd.append('full_front_matter', '1');
   if (new URLSearchParams(location.search).get('full') === '1') fd.append('full_front_matter', '1');
+  for (const k of ['colour', 'bold']) {
+    const box = document.getElementById(k);
+    if (box) fd.append(k, box.checked ? '1' : '0');
+  }
   try {
     const r = await fetch('convert', {method:'POST', body:fd, headers:{'Accept':'application/json'}});
     const j = await r.json();
@@ -378,6 +385,8 @@ MAIN_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <label class="field-label" for="decision-url">Decision URL</label>
 <input id="decision-url" type="url" required placeholder="https://decisions.scc-csc.ca/…" autocomplete="url">
 <label class="opt"><input type="checkbox" id="full"> <span>Keep full front matter <small>(interveners, repeated parties and catchwords)</small></span></label>
+<label class="opt"><input type="checkbox" id="colour" checked> <span>Colour case names, statutes and provisions</span></label>
+<label class="opt"><input type="checkbox" id="bold" checked> <span>Bold case names, statutes and provisions</span></label>
 <div class="actions"><button type="submit" class="btn">Convert to Word</button></div>
 </form>
 <div class="or">Or upload a saved webpage</div>

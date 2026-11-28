@@ -685,7 +685,24 @@ def bold_tags_in_headings(doc) -> None:
 
 # --------------------------------------------------------------------------
 
-def convert(src: Path, dst: Path, ref: Path | None = None, quiet: bool = False) -> None:
+def tag_options(doc, colour: bool = True, bold: bool = True) -> None:
+    """Switch off the colour and/or bold of the Case Name, Statute and
+    Provision character styles (they then look like the surrounding text)."""
+    for name in ("Case Name", "Statute", "Provision"):
+        st = next((s for s in doc.styles if s.name == name), None)
+        if st is None:
+            continue
+        if not colour:
+            rpr = st.element.find(qn("w:rPr"))
+            col = rpr.find(qn("w:color")) if rpr is not None else None
+            if col is not None:
+                rpr.remove(col)
+        if not bold:
+            st.font.bold = None
+
+
+def convert(src: Path, dst: Path, ref: Path | None = None, quiet: bool = False,
+            colour: bool = True, bold: bool = True) -> None:
     html, n_cover, headers = prepare(load_clean_html(src))
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp_html = Path(tmpdir) / "in.html"
@@ -699,7 +716,9 @@ def convert(src: Path, dst: Path, ref: Path | None = None, quiet: bool = False) 
     if not ref:
         apply_look(doc)
     format_cover_tables(doc, n_cover, set_size=not ref)
-    bold_tags_in_headings(doc)
+    tag_options(doc, colour, bold)
+    if bold:
+        bold_tags_in_headings(doc)
     two_columns(doc)
     reasons_headers(doc, headers)
     page_numbers(doc)
@@ -722,6 +741,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("-o", "--output", type=Path, help="output .docx (single input only)")
     ap.add_argument("-d", "--outdir", type=Path, help="output folder for batch runs")
     ap.add_argument("--ref", type=Path, help="Word reference document with your own styles")
+    ap.add_argument("--no-colour", action="store_true",
+                    help="tagged case names, statutes and provisions in the text colour")
+    ap.add_argument("--no-bold", action="store_true",
+                    help="tagged case names, statutes and provisions not in bold")
     ap.add_argument("-q", "--quiet", action="store_true")
     # also accept the older form: to_docx.py input.html output.docx
     if argv is None:
@@ -742,7 +765,7 @@ def main(argv: list[str] | None = None) -> int:
             outdir = args.outdir or src.parent
             outdir.mkdir(parents=True, exist_ok=True)
             dst = outdir / (src.stem + ".docx")
-        convert(src, dst, args.ref, args.quiet)
+        convert(src, dst, args.ref, args.quiet, colour=not args.no_colour, bold=not args.no_bold)
     return 0
 
 
