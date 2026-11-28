@@ -83,7 +83,7 @@ PROCEDURAL_RE = re.compile(
 # Paragraph that opens the reasons (end of the counsel list).
 REASONS_START_RE = re.compile(
     r"^(The\s+following\s+(is|are)\s+the\s+(judgment|reasons)"
-    r"|The\s+(judgment|reasons)\s+of\b.{0,300}?\b(was|were)\s+delivered\s+by"
+    r"|The\s+(?:reasons\s+for\s+)?(judgment|reasons)\s+of\b.{0,300}?\b(was|were)\s+delivered\s+by"
     r"|The\s+reasons\s+for\s+judgment\s+(was|were)\s+delivered\s+by"
     r"|Version\s+française\s+d(u|es)\s+(jugement|motifs)"
     r"|English\s+version\s+of\s+the"
@@ -583,7 +583,9 @@ def reference_text(root: Tag) -> dict[str, str]:
     ref: dict[str, str] = {}
     for a in root.find_all("a", attrs={"name": PARA_ANCHOR_RE}):
         p = a.find_parent("p")
-        if p is not None:
+        # the court's site also anchors section numbers inside quoted statutes
+        # ("[239] (2) In order to ..."): those are quotes, not paragraphs
+        if p is not None and not any(c.startswith("Citation") for c in classes(p)):
             ref[f"para {a['name'][3:]}"] = block_text(p)   # number from name="parN"
     for div in root.select("div[id^=ftn]"):
         ref[f"footnote {div['id']}"] = block_text(div)

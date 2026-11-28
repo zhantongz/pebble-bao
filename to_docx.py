@@ -226,7 +226,7 @@ def _author_after(el) -> str:
 
 
 def _reasons_line_names(text: str) -> str | None:
-    m = re.match(r"^(?:The\s+(?:judgment|reasons)\s+of\s+(.+?)\s+(?:was|were)\s+delivered"
+    m = re.match(r"^(?:The\s+(?:reasons\s+for\s+)?(?:judgment|reasons)\s+of\s+(.+?)\s+(?:was|were)\s+delivered"
                  r"|L(?:e|es)\s+(?:jugement|motifs)\s+(.+?)\s+(?:a|ont)\s+été\s+rendus?)",
                  text, re.I)
     if not m:
