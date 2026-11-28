@@ -1,0 +1,5 @@
+flask>=3.1
+gunicorn>=22
+beautifulsoup4>=4.12
+lxml>=5
+python-docx>=1.1

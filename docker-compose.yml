@@ -1,0 +1,8 @@
+services:
+  scc-converter:
+    build: .
+    image: scc-converter
+    container_name: scc-converter
+    ports:
+      - "127.0.0.1:8000:8000"   # only reachable from this computer
+    restart: unless-stopped

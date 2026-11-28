@@ -1,0 +1,16 @@
+FROM python:3.12-slim
+
+# pandoc does the HTML -> Word conversion
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends pandoc \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app.py scc_clean.py to_docx.py ./
+
+ENV SCC_WORKDIR=/tmp
+EXPOSE 8000
+# one worker (conversions run one at a time), a few threads for page loads
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "1", "--threads", "4", "--timeout", "180", "app:app"]
