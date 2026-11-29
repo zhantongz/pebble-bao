@@ -8,9 +8,11 @@ RUN apt-get update \
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY app.py scc_clean.py to_docx.py ./
+COPY app.py scc_clean.py to_docx.py server.py ./
+# the CanLII converter, served at /canlii/
+COPY canlii/app.py canlii/canlii_clean.py canlii/canlii_docx.py ./canlii/
 
-ENV SCC_WORKDIR=/tmp
+ENV SCC_WORKDIR=/tmp CANLII_WORKDIR=/tmp
 EXPOSE 8000
 # one worker (conversions run one at a time), a few threads for page loads
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "1", "--threads", "4", "--timeout", "180", "app:app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "1", "--threads", "4", "--timeout", "180", "server:app"]

@@ -21,6 +21,8 @@ This app converts Supreme Court of Canada decisions into clean and readable Word
 4. Paste the link to a decision, or drop in a saved copy of the decision page.
 5. Download the Word document when the conversion is done.
 
+For decisions of other courts, follow the "Other courts (from CanLII)" link under the page title, or go to http://localhost:8000/canlii/. See `canlii/README.md`.
+
 To stop the app, run `docker compose down`.
 
 ## Disclaimer
