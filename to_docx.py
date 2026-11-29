@@ -84,6 +84,7 @@ LOOK = {
     "Statute":         dict(color="8A3B12", bold=True),
     "Provision":       dict(color="2E6B30", bold=True),
     "Para Number":     dict(bold=True),
+    "Page Ref":        dict(size=10, color="595959", bold=True, italic=True),  # "[Page 103]", 1 pt under body
 }
 COVER_TABLE_SIZE = 10    # pt, text in the cover tables
 HEADER_SIZE = 9          # pt, running header naming whose reasons are on the page
@@ -104,9 +105,10 @@ REASONS_KIND = {
 STYLES = {
     "case-name": "Case Name", "statute": "Statute", "provision": "Provision",
     "para-num": "Para Number", "quote": "Block Quote", "statute-text": "Statute Text",
+    "page-ref": "Page Ref",
     "footnote-text": "Footnote Text", "lower-court": "Lower Court",
 }
-INLINE = {"case-name", "statute", "provision", "para-num"}
+INLINE = {"case-name", "statute", "provision", "para-num", "page-ref"}
 ALIGNS = {"justify": WD_ALIGN_PARAGRAPH.JUSTIFY, "center": WD_ALIGN_PARAGRAPH.CENTER,
           "left": WD_ALIGN_PARAGRAPH.LEFT}
 
@@ -235,8 +237,12 @@ def _author_after(el) -> str:
         if "judge" in (sib.get("class") or []):
             return sib.get_text(" ", strip=True).rstrip(" —-")
         b = sib.find("b") if sib.name == "p" else None
-        if b is not None and "para" in (sib.get("class") or []):
-            return b.get_text(" ", strip=True).rstrip(" —-")
+        if b is not None and ("para" in (sib.get("class") or [])
+                              or (not sib.get("class") and sib.contents and sib.contents[0] is b)):
+            name = b.get_text(" ", strip=True).rstrip(" —-")
+            # "RITCHIE J." (older pages print the name in capitals) -> "Ritchie J."
+            return re.sub(r"\b([A-ZÀ-Ý])([A-ZÀ-Ý’'\-]{2,})\b",
+                          lambda m: m.group(1) + m.group(2).lower(), name)
     return ""
 
 
@@ -393,6 +399,7 @@ def apply_look(doc) -> None:
         if "bold" in spec: f.bold = spec["bold"]
         if "italic" in spec: f.italic = spec["italic"]
         if "small_caps" in spec: f.small_caps = spec["small_caps"]
+        if "superscript" in spec: f.superscript = spec["superscript"]
         if st.type == 1:
             pf = st.paragraph_format
             if "left" in spec: pf.left_indent = Cm(spec["left"])

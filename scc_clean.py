@@ -117,6 +117,12 @@ P_CLASS_MAP = {
     "SCCSystemYear": "citation-year",
     "JudgeJuge": "judge",
     "MsoFootnoteText": "footnote-text",
+    "Citation1": "quote",              # 1970s pages
+    "Citation2": "quote",
+    "Para": "",
+    "Summary": "",
+    "History": "",
+    "Metadata": "",
     "SCCNormalDoubleSpacing": "",
     "MsoNormal": "",
 }
@@ -946,6 +952,26 @@ def merge_adjacent(root: Tag, name: str) -> None:
                 changed = True
 
 
+def join_split_case_names(root: Tag) -> int:
+    """<i>Attorney-General v</i>. <i>De Keyser’s Royal Hotel</i> -> one italic run
+    (older pages leave the period after "v"/"c" outside the italics, which
+    split the case name in two). Only formatting moves; the text is the same."""
+    n = 0
+    for t in root.find_all("i"):
+        if t.parent is None or not re.search(r"(?:^|\s)(?:v|c|vs)$", t.get_text()):
+            continue
+        dot = t.next_sibling
+        nxt = dot.next_sibling if isinstance(dot, NavigableString) else None
+        if (isinstance(dot, NavigableString) and re.fullmatch(r"\.\s*", str(dot))
+                and isinstance(nxt, Tag) and nxt.name == "i"):
+            t.append(dot.extract())
+            for child in list(nxt.contents):
+                t.append(child.extract())
+            nxt.decompose()
+            n += 1
+    return n
+
+
 def unwrap_whitespace_inline(root: Tag) -> None:
     for t in root.find_all(INLINE):
         if t.parent is None or t.get(KEEP_ATTR) and t.get_text(strip=True):
@@ -1097,6 +1123,16 @@ def bold_authors(root: Tag, soup: BeautifulSoup) -> None:
         if (not classes(p) and prev is not None and REASONS_START_RE.match(block_text(prev))
                 and AUTHOR_TEXT_RE.fullmatch(block_text(p))):
             p["class"] = ["judge"]
+        elif (not classes(p) and prev is not None and REASONS_START_RE.match(block_text(prev))):
+            # 1970s pages: "RITCHIE J.—This is an appeal ..." run into the paragraph
+            first = p.contents[0] if p.contents else None
+            m = AUTHOR_TEXT_RE.match(first) if isinstance(first, NavigableString) else None
+            if m:
+                b = soup.new_tag("b")
+                b.string = m.group(1)
+                rest = first[m.end(1):]
+                first.replace_with(b)
+                b.insert_after(NavigableString(rest))
     for p in root.find_all("p", class_="judge"):
         txt = block_text(p)
         if txt.endswith("—") and len(txt) < 200 and not p.find("b"):
@@ -1358,6 +1394,9 @@ div.footnote p { font-size: .85em; }
 .statute.treaty { color: #6b3fa0; }
 .provision { color: #2e6b30; font-weight: bold; }
 
+/* page of the printed report where a new page begins: "[Page 103]" */
+.page-ref { font-size: .93em; font-weight: bold; font-style: italic; color: #555; white-space: nowrap; }
+
 /* narrow screens: paragraph numbers back in the line */
 @media screen and (max-width: 42em) { .para-num { position: static; margin-right: .4em; } }
 @media print {
@@ -1463,6 +1502,143 @@ def tag_css(colour: bool = True, bold: bool = True) -> str:
     return ("\n/* tagging options */\n" + "\n".join(out) + "\n") if out else ""
 
 
+
+# --------------------------------------------------------------------------
+# 1970s pages (e.g. Manitoba Fisheries, [1979] 1 S.C.R. 101): paragraphs in
+# class "Para", quotes in "Citation1"/"Citation2", headnote in "Summary",
+# catchwords in "Keywords", counsel in "Sollicitors", cover in "Metadata",
+# and "[Page 102]" lines that cut paragraphs (even words) in two.
+# --------------------------------------------------------------------------
+
+PAGE_RE = re.compile(r"^\[\s*Page\s+(\d+)\s*\]$", re.I)
+SENTENCE_END_RE = re.compile(r"[.:;?!…][\"”’)\]]*$")
+REPORTED_CLASSES = ("Para", "Summary", "Citation1", "Citation2", "Sollicitors", "Keywords")
+AUTHORITY_MARK_RE = re.compile(
+    r",\s*(applied|followed|distinguished|referred to|considered|overruled|approved|"
+    r"not followed|explained)\s*[;.]")
+
+
+def is_reported_format(root: Tag) -> bool:
+    return (root.find("p", class_="Para") is not None
+            and root.find("p", class_=["Page", "Summary", "Sollicitors", "Metadata"]) is not None
+            and root.find("p", class_="ParaNoNdepar-AltN") is None)
+
+
+def _first_text(p: Tag):
+    return p.find(string=re.compile(r"\S"))
+
+
+def _last_text(p: Tag):
+    found = [s for s in p.find_all(string=True) if s.strip()]
+    return found[-1] if found else None
+
+
+def _page_ref(soup: BeautifulSoup, num: str) -> Tag:
+    t = soup.new_tag("span", attrs={"class": "page-ref", KEEP_ATTR: "1"})
+    t.string = f"[Page {num}]"
+    return t
+
+
+def join_page_breaks(root: Tag, soup: BeautifulSoup) -> tuple[int, int]:
+    """Remove the "[Page N]" lines. A paragraph cut by the page break is joined
+    again ("conten-" + "tion" -> "contention"); the page number stays as a
+    small marker where the new page begins, for pinpoint citations."""
+    joined = marked = 0
+    for pg in root.find_all("p", class_="Page"):
+        m = PAGE_RE.match(block_text(pg))
+        if not m:
+            continue
+        prev = pg.find_previous_sibling("p")
+        nxt = pg.find_next_sibling("p")
+        pg.decompose()
+        if nxt is None:
+            continue
+        marker = _page_ref(soup, m.group(1))
+        first = _first_text(nxt)
+        last = _last_text(prev) if prev is not None else None
+        starts_low = first is not None and re.match(r"\s*[a-z0-9(]", str(first))
+        same = prev is not None and classes(prev) == classes(nxt)
+        if same and last is not None and first is not None and (
+                not SENTENCE_END_RE.search(str(last).rstrip()) or starts_low):
+            lt, ft = str(last).rstrip(), str(first).lstrip()
+            if lt.endswith("-") and starts_low and lt[-2:-1].isalpha():
+                # word split by the page break: "conten-" + "tion of ..."
+                word, _, rest = ft.partition(" ")
+                last.replace_with(NavigableString(lt[:-1] + word))
+                first.replace_with(NavigableString((" " + rest) if rest else ""))
+                anchor = _last_text(prev)
+                anchor.insert_after(marker)
+                marker.insert_before(NavigableString(" "))
+            else:
+                last.replace_with(NavigableString(lt + " "))
+                prev.append(marker)
+                prev.append(NavigableString(" "))
+            for child in list(nxt.contents):
+                prev.append(child.extract())
+            nxt.decompose()
+            joined += 1
+        else:
+            nxt.insert(0, marker)
+            marker.insert_after(NavigableString(" "))
+        marked += 1
+    return joined, marked
+
+
+def normalise_reported(root: Tag, soup: BeautifulSoup, log: list[str],
+                       full_front_matter: bool = False) -> None:
+    joined, marked = join_page_breaks(root, soup)
+    # cover: "Manitoba Fisheries Limited <i>Appellant;</i>" -> party / role lines
+    for p in root.find_all("p", class_="Metadata"):
+        italics = p.find_all("i")
+        role = italics[-1] if italics else None
+        role_txt = block_text(role).strip(" ;.,") if role is not None else ""
+        if role is not None and COVER_ROLE_RE.match(role_txt) and block_text(p) != block_text(role):
+            role.extract()
+            role_p = soup.new_tag("p", attrs={"class": "MsoNormal", "style": "text-align:center"})
+            role_i = soup.new_tag("i")
+            role_i.string = role_txt
+            role_p.append(role_i)
+            b = soup.new_tag("b")
+            for ch in list(p.contents):
+                b.append(ch.extract())
+            p.append(b)
+            p["style"] = "text-align:center"
+            p.insert_after(role_p)
+        elif block_text(p).lower() in ("and", "v.", "et", "c."):
+            p["style"] = "text-align:center"
+    dropped = 0
+    if not full_front_matter:
+        for p in root.find_all("p", class_="Court"):            # "Supreme Court of Canada"
+            p.decompose()
+            dropped += 1
+        for p in root.find_all("p", class_="Metadata"):
+            if re.match(r"^Date\s*:", block_text(p)):           # repeats the judgment date
+                p.decompose()
+                dropped += 1
+        for p in root.find_all("p", class_="Keywords"):         # catchwords
+            p.decompose()
+            dropped += 1
+    # the cases-cited line at the end of the headnote gets the heading newer
+    # pages have, so it is read and removed with the other authorities
+    history = root.find("p", class_="History")
+    if history is not None:
+        cited = []
+        prev = history.find_previous_sibling("p")
+        while prev is not None and AUTHORITY_MARK_RE.search(block_text(prev)):
+            cited.append(prev)
+            prev = prev.find_previous_sibling("p")
+        if cited:
+            head = soup.new_tag("p", attrs={"class": "MsoNormal"})
+            head.string = "Cases Cited"
+            cited[-1].insert_before(head)
+    for p in root.find_all("p", class_="Sollicitors"):          # counsel
+        p.decompose()
+    for p in root.find_all("p", class_="Citation2"):
+        p["class"] = ["Citation2", "quote-nested"]
+    log.append(f"reported page format: {joined} paragraphs rejoined across page breaks, "
+               f"{marked} page markers, {dropped} front-matter lines dropped")
+
+
 def clean(html: str, css: str | None = DEFAULT_CSS, css_href: str | None = None,
           full_front_matter: bool = False, colour: bool = True, bold: bool = True
           ) -> tuple[str, list[str], list[str]]:
@@ -1484,7 +1660,9 @@ def clean(html: str, css: str | None = DEFAULT_CSS, css_href: str | None = None,
             or soup.body or soup)
 
     strip_site_noise(root)
-    if is_legacy(root):
+    if is_reported_format(root):
+        normalise_reported(root, soup, log, full_front_matter)
+    elif is_legacy(root):
         normalise_legacy(root, soup, log)
     before = reference_text(root)
     convert_dashes(root)
@@ -1506,6 +1684,7 @@ def clean(html: str, css: str | None = DEFAULT_CSS, css_href: str | None = None,
     unwrap_whitespace_inline(root)
     for name in ("i", "b", "u", "sup"):
         merge_adjacent(root, name)
+    join_split_case_names(root)
     normalise_whitespace(root)
     remove_empty(root)
     align_reasons_table(root, soup)
