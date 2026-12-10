@@ -1,11 +1,12 @@
-# Alberta Legislation reader
+# Convert Alberta Legislation (King's Printer)
 
-Read, search and cite Alberta Acts and regulations in the browser. Served at http://localhost:8000/alberta/ (or `python3 app.py` in this folder, port 8002).
+Turns a saved Alberta King's Printer page (an Act or regulation) into XML and a clean single-column HTML version. Served at http://localhost:8000/alberta/ (or `python3 app.py` in this folder, port 8002).
 
-- **Library** (`/alberta/`): the converted Acts and regulations in `data/`: *Health Professions Act*, *Occupiers' Liability Act*, *Opioid Damages and Health Care Costs Recovery Act*, *Out-of-Country Health Services Regulation* and *Alberta Rules of Court*.
-- **Pinpoint links**: every provision has a stable link, e.g. `/alberta/alberta-rules-of-court/r3.2_2`. You can also put the citation in the address (`/alberta/alberta-rules-of-court/r 3.2(2)`, `/alberta/health-professions-act/s 1(1)(b.1)`) or use the "Go to a provision" box. A pinpoint that is too deep falls back to its nearest parent.
-- **Citations**: click a provision's number to copy its full citation (*Alberta Rules of Court*, Alta Reg 124/2010, r 3.2(2)) or a link to it.
-- **Search**: words, or a citation such as `r 4.33`, across all legislation or one Act.
-- **Add legislation** (`/alberta/add`): drop a saved King's Printer page; it is converted by `akp2xml.py` and added (kept in `ALBERTA_LIBRARY`, default the temp folder, so it does not survive a container rebuild). To ship an Act with the app, put its XML in `data/`.
+1. Paste the link to the Act or regulation on the Alberta King's Printer website, or save the page (Ctrl+S, "Webpage, Single File") and drop the file on the page.
+2. Download the XML or the HTML.
 
-`akp2xml.py`, `xml2html.py` and `alberta-legislation.xsd` are the converter, renderer and schema; see `CONVERTER.md` for the XML format. The text is not the official version.
+Every section and unit in the XML and HTML has a stable id (for example `s1_1_b.1` or `r3.2_2`) and a pinpoint citation (`s 1(1)(b.1)`, `r 3.2(2)`). In the HTML, link to a provision with its id: `act.html#r3.2_2`. Anything the converter does not recognise is kept in place and listed under Details.
+
+Files: `akp2xml.py` (HTML to XML), `xml2html.py` (XML to HTML), `alberta-legislation.xsd` (schema). Without the web app: `python3 akp2xml.py page.htm -o act.xml` then `python3 xml2html.py act.xml -o act.html`. Python standard library only for the converters.
+
+This is not affiliated with the Government of Alberta. It may contain errors; check the official text before relying on it.

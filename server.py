@@ -3,7 +3,7 @@ server.py - Run both converters in one web server.
 
   /         SCC Judgment Converter (app.py), the main page
   /canlii/  CanLII Decision Converter (canlii/app.py)
-  /alberta/ Alberta Legislation reader (alberta/app.py)
+  /alberta/ Alberta Legislation Converter (alberta/app.py)
 
 The two apps stay separate and each still runs on its own; this file only
 mounts them together and adds the small links between the two pages.

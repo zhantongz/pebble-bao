@@ -23,7 +23,7 @@ This app converts Supreme Court of Canada decisions into clean and readable Word
 
 For decisions of other courts, follow the "Other courts (from CanLII)" link under the page title, or go to http://localhost:8000/canlii/. See `canlii/README.md`.
 
-Alberta Acts and regulations can be read, searched and cited at http://localhost:8000/alberta/. See `alberta/README.md`.
+Alberta Acts and regulations from the King's Printer can be converted to XML and HTML at http://localhost:8000/alberta/. See `alberta/README.md`.
 
 To stop the app, run `docker compose down`.
 
