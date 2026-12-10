@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Alberta Legislation XML, schema version 0.1
+  Element names follow common Canadian legislative XML; levels below
+  subsection use Alberta names:
+    Section > Subsection (1) > Clause (a) > Subclause (i) > Paragraph (A) > Subparagraph (I)
+  Kept deliberately loose (units may contain any lower-level unit, in any
+  order) so it can be tightened later without breaking existing files.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <!-- ===== roots ===== -->
+  <xs:element name="Statute" type="DocumentType"/>
+  <xs:element name="Regulation" type="DocumentType"/>
+
+  <xs:complexType name="DocumentType">
+    <xs:sequence>
+      <xs:element name="Identification" type="IdentificationType"/>
+      <xs:element name="Introduction" type="IntroductionType" minOccurs="0"/>
+      <xs:element name="Body" type="ContainerType" minOccurs="0"/>
+      <xs:element name="Schedule" type="ScheduleType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="schemaVersion" type="xs:string" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="IdentificationType">
+    <xs:sequence>
+      <xs:element name="Title" type="xs:string"/>              <!-- as printed, e.g. HEALTH PROFESSIONS ACT -->
+      <xs:element name="ShortTitle" type="xs:string"/>         <!-- title case -->
+      <xs:element name="Citation" minOccurs="0">               <!-- e.g. Health Professions Act, RSA 2000, c H-7 -->
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension base="xs:string">
+              <xs:attribute name="style" type="xs:string"/>
+            </xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Chapter" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ConsolidatedNumber" type="xs:string"/>   <!-- e.g. H-7 -->
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RegulationNumber" type="xs:string" minOccurs="0"/> <!-- e.g. 78/2006 -->
+      <xs:element name="EnablingAct" type="xs:string" minOccurs="0"/>      <!-- regulations: the Act it is made under -->
+      <xs:element name="ConsolidatedUpTo" type="xs:string" minOccurs="0"/> <!-- regulations: last amending reg, e.g. 291/2025 -->
+      <xs:element name="CurrentToDate" type="xs:date" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="IntroductionType">
+    <xs:sequence>
+      <xs:element name="Enacts" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence><xs:element name="Text" type="InlineType" maxOccurs="unbounded"/></xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ===== containers: Body, Part, Division, Schedule ===== -->
+  <xs:group name="ContainerContent">
+    <xs:choice>
+      <xs:element name="Part" type="PartType"/>
+      <xs:element name="Division" type="PartType"/>
+      <xs:element name="Form" type="PartType"/>   <!-- a form; its content is kept as text lines and tables -->
+      <xs:element name="Heading" type="HeadingType"/>
+      <xs:element name="Section" type="UnitType"/>
+      <!-- text and lists directly in a schedule that has no sections -->
+      <xs:element name="Text" type="InlineType"/>
+      <xs:element name="ContinuedText" type="InlineType"/>
+      <xs:element name="Subsection" type="UnitType"/>
+      <xs:element name="Clause" type="UnitType"/>
+      <xs:element name="Subclause" type="UnitType"/>
+      <xs:element name="Paragraph" type="UnitType"/>
+      <xs:element name="Note" type="NoteType"/>
+      <xs:element name="Table" type="TableType"/>
+      <xs:element name="HistoricalNote" type="HistoricalNoteType"/>
+      <xs:element name="Unclassified" type="UnclassifiedType"/>
+    </xs:choice>
+  </xs:group>
+
+  <xs:complexType name="ContainerType">
+    <xs:group ref="ContainerContent" minOccurs="0" maxOccurs="unbounded"/>
+  </xs:complexType>
+
+  <xs:complexType name="PartType">
+    <xs:sequence>
+      <xs:element name="Label" type="xs:string"/>        <!-- Part 4 / Division 2 -->
+      <xs:element name="TitleText" type="xs:string" minOccurs="0"/>
+      <xs:group ref="ContainerContent" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="num" type="xs:string"/>
+    <xs:attribute name="pinpoint" type="xs:string"/>
+  </xs:complexType>
+
+  <xs:complexType name="ScheduleType">
+    <xs:sequence>
+      <xs:element name="Label" type="xs:string"/>        <!-- Schedule 1 -->
+      <xs:element name="TitleText" type="xs:string" minOccurs="0"/>
+      <xs:group ref="ContainerContent" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="num" type="xs:string"/>
+    <xs:attribute name="pinpoint" type="xs:string"/>
+  </xs:complexType>
+
+  <xs:complexType name="HeadingType">
+    <xs:sequence><xs:element name="TitleText" type="xs:string"/></xs:sequence>
+  </xs:complexType>
+
+  <!-- ===== numbered units: Section, Subsection, Clause, Subclause, Paragraph, Subparagraph ===== -->
+  <xs:complexType name="UnitType">
+    <xs:sequence>
+      <xs:element name="MarginalNote" type="InlineType" minOccurs="0"/>
+      <xs:element name="Label" type="xs:string"/>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="Text" type="InlineType"/>
+        <xs:element name="Repealed">   <!-- McGill form; @source = as printed -->
+          <xs:complexType>
+            <xs:simpleContent>
+              <xs:extension base="xs:string"><xs:attribute name="source" type="xs:string"/></xs:extension>
+            </xs:simpleContent>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Subsection" type="UnitType"/>
+        <xs:element name="Clause" type="UnitType"/>
+        <xs:element name="Subclause" type="UnitType"/>
+        <xs:element name="Paragraph" type="UnitType"/>
+        <xs:element name="Subparagraph" type="UnitType"/>
+        <xs:element name="ContinuedText" type="InlineType"/>
+        <xs:element name="Note" type="NoteType"/>
+        <xs:element name="Table" type="TableType"/>
+        <xs:element name="HistoricalNote" type="HistoricalNoteType"/>
+        <xs:element name="Unclassified" type="UnclassifiedType"/>
+      </xs:choice>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="num" type="xs:string"/>           <!-- sections only -->
+    <xs:attribute name="pinpoint" type="xs:string"/>      <!-- e.g. s 1(1)(b.1), sch 1, s 3(2) -->
+    <xs:attribute name="type">
+      <xs:simpleType>
+        <xs:restriction base="xs:string"><xs:enumeration value="definition"/></xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+  </xs:complexType>
+
+  <!-- ===== inline text ===== -->
+  <xs:complexType name="InlineType" mixed="true">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="DefinedTerm" type="xs:string"/>
+      <xs:element name="Emphasis">
+        <xs:complexType mixed="true"><xs:attribute name="style" type="xs:string"/></xs:complexType>
+      </xs:element>
+      <xs:element name="XRefExternal">
+        <xs:complexType mixed="true">
+          <xs:attribute name="reference-type">
+            <xs:simpleType>
+              <xs:restriction base="xs:string">
+                <xs:enumeration value="act"/><xs:enumeration value="regulation"/>
+              </xs:restriction>
+            </xs:simpleType>
+          </xs:attribute>
+          <xs:attribute name="link" type="xs:string"/>   <!-- reserved for later -->
+        </xs:complexType>
+      </xs:element>
+    </xs:choice>
+  </xs:complexType>
+
+  <!-- ===== notes ===== -->
+  <xs:complexType name="HistoricalNoteType">   <!-- amendment history, one item per amendment -->
+    <xs:sequence>
+      <!-- text: McGill form, e.g. "SA 2019, c 22, s 6"; source: as King's Printer prints it, "2019 c22 s6" -->
+      <xs:element name="HistoricalNoteSubItem" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension base="xs:string"><xs:attribute name="source" type="xs:string"/></xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="NoteType">             <!-- editorial notes, e.g. (NOTE: ... proclaimed in force ...) -->
+    <xs:sequence><xs:element name="Text" type="xs:string" maxOccurs="unbounded"/></xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TableType">            <!-- HTML tables, kept as rows and cells -->
+    <xs:sequence>
+      <xs:element name="Row" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence><xs:element name="Cell" type="InlineType" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- General fallback: any source paragraph the converter does not recognise is kept
+       here, in its original position, with its Word style (sourceClass) and/or HTML
+       tag (sourceTag), and listed in the converter's report. -->
+  <xs:complexType name="UnclassifiedType" mixed="true">
+    <xs:complexContent>
+      <xs:extension base="InlineType">
+        <xs:attribute name="sourceClass" type="xs:string"/>
+        <xs:attribute name="sourceTag" type="xs:string"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+</xs:schema>

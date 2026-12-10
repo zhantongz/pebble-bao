@@ -1,0 +1,656 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Regulation schemaVersion="0.1">
+  <Identification>
+    <Title>OUT-OF-COUNTRY HEALTH SERVICES REGULATION</Title>
+    <ShortTitle>Out-of-Country Health Services Regulation</ShortTitle>
+    <Citation style="McGill">Out-of-Country Health Services Regulation, Alta Reg 78/2006</Citation>
+    <RegulationNumber>78/2006</RegulationNumber>
+    <EnablingAct>Alberta Health Care Insurance Act</EnablingAct>
+    <ConsolidatedUpTo>291/2025</ConsolidatedUpTo>
+    <CurrentToDate>2025-12-18</CurrentToDate>
+  </Identification>
+  <Body>
+    <Section id="s1" num="1" pinpoint="s 1">
+      <MarginalNote>Interpretation</MarginalNote>
+      <Label>1</Label>
+      <Subsection id="s1_1" pinpoint="s 1(1)">
+        <Label>(1)</Label>
+        <Text>In this Regulation,</Text>
+        <Clause id="s1_1_a" pinpoint="s 1(1)(a)" type="definition">
+          <Label>(a)</Label>
+          <Text>
+            <DefinedTerm>Appeal Panel</DefinedTerm> means the Out-of-Country Health Services Appeal Panel continued under section 11;</Text>
+        </Clause>
+        <Clause id="s1_1_a.1" pinpoint="s 1(1)(a.1)" type="definition">
+          <Label>(a.1)</Label>
+          <Text>
+            <DefinedTerm>business day</DefinedTerm> means a day that is not a Saturday, a Sunday, a holiday or a day when Government of Alberta offices are closed as part of the Government of Alberta’s Christmas closure;</Text>
+        </Clause>
+        <Clause id="s1_1_b" pinpoint="s 1(1)(b)" type="definition">
+          <Label>(b)</Label>
+          <Text>
+            <DefinedTerm>Chair</DefinedTerm>, except in sections 11 and 12, means the chair of the Out-of-Country Health Services Committee;</Text>
+        </Clause>
+        <Clause id="s1_1_c" pinpoint="s 1(1)(c)" type="definition">
+          <Label>(c)</Label>
+          <Text>
+            <DefinedTerm>dependant</DefinedTerm> means dependant as defined in the <XRefExternal reference-type="regulation">Alberta Health Care Insurance Regulation</XRefExternal>;</Text>
+        </Clause>
+        <Clause id="s1_1_d" pinpoint="s 1(1)(d)" type="definition">
+          <Label>(d)</Label>
+          <Text>
+            <DefinedTerm>elective services</DefinedTerm> means insured health services and insured hospital services that are pre-authorized, medically required, not available inside Canada and provided in a manner that accords with accepted standards of practice in Alberta of the profession of the practitioner concerned;</Text>
+        </Clause>
+        <Clause id="s1_1_d.1" pinpoint="s 1(1)(d.1)" type="definition">
+          <Label>(d.1)</Label>
+          <Text>
+            <DefinedTerm>emergency services</DefinedTerm> means insured health services and insured hospital services that are provided in the case of an emergency resulting from an acute and unexpected illness, disease, condition or injury that requires medically required treatment without delay outside Canada;</Text>
+        </Clause>
+        <Clause id="s1_1_e" pinpoint="s 1(1)(e)">
+          <Label>(e)</Label>
+          <Repealed source="repealed AR 291/2025 s14;">repealed Alta Reg 291/2025, s 14;</Repealed>
+        </Clause>
+        <Clause id="s1_1_f" pinpoint="s 1(1)(f)" type="definition">
+          <Label>(f)</Label>
+          <Text>
+            <DefinedTerm>OOCHSC</DefinedTerm> means the Out-of-Country Health Services Committee continued under section 3.</Text>
+        </Clause>
+      </Subsection>
+      <Subsection id="s1_2" pinpoint="s 1(2)">
+        <Label>(2)</Label>
+        <Text>For the purposes of this Regulation, a service is available in Canada if a resident could have obtained the service in Canada within the time period generally accepted as reasonable by the medical or dental profession for any resident with a similar condition.</Text>
+      </Subsection>
+      <HistoricalNote>
+        <HistoricalNoteSubItem source="AR 78/2006 s1">Alta Reg 78/2006, s 1</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="24/2021">Alta Reg 24/2021</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="291/2025">Alta Reg 291/2025</HistoricalNoteSubItem>
+      </HistoricalNote>
+    </Section>
+    <Section id="s2" num="2" pinpoint="s 2">
+      <MarginalNote>Application</MarginalNote>
+      <Label>2</Label>
+      <Subsection id="s2_1" pinpoint="s 2(1)">
+        <Label>(1)</Label>
+        <Text>Subject to subsections (2) and (3), an application may be submitted to the OOCHSC for approval of the payment for expenses with respect to insured health services or insured hospital services received outside Canada where</Text>
+        <Clause id="s2_1_a" pinpoint="s 2(1)(a)">
+          <Label>(a)</Label>
+          <Text>the resident or the resident’s dependant who has or will receive the services is registered and eligible for coverage under the Alberta Health Care Insurance Plan,</Text>
+        </Clause>
+        <Clause id="s2_1_b" pinpoint="s 2(1)(b)">
+          <Label>(b)</Label>
+          <Text>the resident or the resident’s dependant has endeavoured to receive the services in Canada, the services are not available in Canada and all other appropriate options in Canada have been exhausted,</Text>
+        </Clause>
+        <Clause id="s2_1_c" pinpoint="s 2(1)(c)">
+          <Label>(c)</Label>
+          <Text>the services are medically necessary,</Text>
+        </Clause>
+        <Clause id="s2_1_d" pinpoint="s 2(1)(d)">
+          <Label>(d)</Label>
+          <Text>the services are insured under the Alberta Health Care Insurance Plan,</Text>
+        </Clause>
+        <Clause id="s2_1_e" pinpoint="s 2(1)(e)">
+          <Label>(e)</Label>
+          <Text>the services will be provided in a manner that accords with accepted standards of practice in Alberta, and</Text>
+        </Clause>
+        <Clause id="s2_1_f" pinpoint="s 2(1)(f)">
+          <Label>(f)</Label>
+          <Text>the services are not part of a research study or clinical trial, and are not an experimental service.</Text>
+        </Clause>
+      </Subsection>
+      <Subsection id="s2_2" pinpoint="s 2(2)">
+        <Label>(2)</Label>
+        <Text>An application may only be submitted under subsection (1) with respect to insured health services or insured hospital services for</Text>
+        <Clause id="s2_2_a" pinpoint="s 2(2)(a)">
+          <Label>(a)</Label>
+          <Text>elective services, if the application is submitted prior to receiving the services, or</Text>
+        </Clause>
+        <Clause id="s2_2_b" pinpoint="s 2(2)(b)">
+          <Label>(b)</Label>
+          <Text>emergency services, if the application is submitted</Text>
+          <Subclause id="s2_2_b_i" pinpoint="s 2(2)(b)(i)">
+            <Label>(i)</Label>
+            <Text>prior to receiving the services, or</Text>
+          </Subclause>
+          <Subclause id="s2_2_b_ii" pinpoint="s 2(2)(b)(ii)">
+            <Label>(ii)</Label>
+            <Text>not later than 365 days after the services were received.</Text>
+          </Subclause>
+        </Clause>
+      </Subsection>
+      <Subsection id="s2_3" pinpoint="s 2(3)">
+        <Label>(3)</Label>
+        <Text>An application under subsection (1) must</Text>
+        <Clause id="s2_3_a" pinpoint="s 2(3)(a)">
+          <Label>(a)</Label>
+          <Text>be in writing in a form established by the OOCHSC,</Text>
+        </Clause>
+        <Clause id="s2_3_b" pinpoint="s 2(3)(b)">
+          <Label>(b)</Label>
+          <Text>contain any information required under section 7(1)(b), and</Text>
+        </Clause>
+        <Clause id="s2_3_c" pinpoint="s 2(3)(c)">
+          <Label>(c)</Label>
+          <Text>be submitted on the resident’s behalf or the resident’s dependant’s behalf by</Text>
+          <Subclause id="s2_3_c_i" pinpoint="s 2(3)(c)(i)">
+            <Label>(i)</Label>
+            <Text>a physician registered under the <XRefExternal reference-type="act">Health Professions Act</XRefExternal>, if the services are insured medical services referred to in the <XRefExternal reference-type="regulation">Medical Benefits Regulation</XRefExternal> (AR 84/2006) or insured hospital services, or</Text>
+          </Subclause>
+          <Subclause id="s2_3_c_ii" pinpoint="s 2(3)(c)(ii)">
+            <Label>(ii)</Label>
+            <Text>a dentist registered under the <XRefExternal reference-type="act">Health Professions Act</XRefExternal>, if the insured health services are oral and maxillofacial surgery services referred to in the <XRefExternal reference-type="regulation">Oral and Maxillofacial Surgery Benefits Regulation</XRefExternal> (AR 86/2006).</Text>
+          </Subclause>
+        </Clause>
+      </Subsection>
+      <Subsection id="s2_4" pinpoint="s 2(4)">
+        <Label>(4)</Label>
+        <Text>If an application has not been declared complete by the Chair under section 7(3)(a) within 365 days of when the services were received, the OOCHSC shall not consider the application.</Text>
+      </Subsection>
+      <HistoricalNote>
+        <HistoricalNoteSubItem source="AR 78/2006 s2">Alta Reg 78/2006, s 2</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="80/2011">Alta Reg 80/2011</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="24/2021">Alta Reg 24/2021</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="291/2025">Alta Reg 291/2025</HistoricalNoteSubItem>
+      </HistoricalNote>
+    </Section>
+    <Section id="s3" num="3" pinpoint="s 3">
+      <MarginalNote>OOCHSC continued</MarginalNote>
+      <Label>3</Label>
+      <Text>The Out-of-Country Health Services Committee established under the <XRefExternal reference-type="regulation">Alberta Health Care Insurance Regulation</XRefExternal> (AR 216/81) is continued.</Text>
+    </Section>
+    <Section id="s4" num="4" pinpoint="s 4">
+      <MarginalNote>Members</MarginalNote>
+      <Label>4</Label>
+      <Subsection id="s4_1" pinpoint="s 4(1)">
+        <Label>(1)</Label>
+        <Text>The OOCHSC consists of the following members appointed by the Minister:</Text>
+        <Clause id="s4_1_a" pinpoint="s 4(1)(a)">
+          <Label>(a)</Label>
+          <Text>4 physicians;</Text>
+        </Clause>
+        <Clause id="s4_1_b" pinpoint="s 4(1)(b)">
+          <Label>(b)</Label>
+          <Text>an employee of the Department of Primary and Preventative Health Services.</Text>
+        </Clause>
+      </Subsection>
+      <Subsection id="s4_2" pinpoint="s 4(2)">
+        <Label>(2)</Label>
+        <Text>The term of a member appointed under subsection (1)(a) shall not exceed 3 years, and the member is eligible for reappointment.</Text>
+      </Subsection>
+      <Subsection id="s4_3" pinpoint="s 4(3)">
+        <Label>(3)</Label>
+        <Text>The person referred to in subsection (1)(b) is the Chair.</Text>
+      </Subsection>
+      <Subsection id="s4_4" pinpoint="s 4(4)">
+        <Label>(4)</Label>
+        <Text>The Minister may designate an employee of the Department of Primary and Preventative Health Services as an alternate for the member referred to in subsection (1)(b) to act as Chair in the place of that member when that member is temporarily absent or unable to act.</Text>
+      </Subsection>
+      <Subsection id="s4_5" pinpoint="s 4(5)">
+        <Label>(5)</Label>
+        <Text>Members of the OOCHSC who are not employees of the Department of Primary and Preventative Health Services are entitled to</Text>
+        <Clause id="s4_5_a" pinpoint="s 4(5)(a)">
+          <Label>(a)</Label>
+          <Text>$525 for up to and including four hours in any day and $131 for each additional hour or part of an hour in the day spent on the business of the OOCHSC, and</Text>
+        </Clause>
+        <Clause id="s4_5_b" pinpoint="s 4(5)(b)">
+          <Label>(b)</Label>
+          <Text>travelling and living expenses in accordance with Schedule 1, Part A of the <XRefExternal reference-type="act">Committee Remuneration Order</XRefExternal>.</Text>
+        </Clause>
+      </Subsection>
+      <HistoricalNote>
+        <HistoricalNoteSubItem source="AR 78/2006 s4">Alta Reg 78/2006, s 4</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="240/2008">Alta Reg 240/2008</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="170/2012">Alta Reg 170/2012</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="158/2025">Alta Reg 158/2025</HistoricalNoteSubItem>
+      </HistoricalNote>
+    </Section>
+    <Section id="s5" num="5" pinpoint="s 5">
+      <MarginalNote>Quorum and voting</MarginalNote>
+      <Label>5</Label>
+      <Subsection id="s5_1" pinpoint="s 5(1)">
+        <Label>(1)</Label>
+        <Text>The quorum for the purpose of meetings of the OOCHSC is 3 members, one of whom must be the Chair.</Text>
+      </Subsection>
+      <Subsection id="s5_2" pinpoint="s 5(2)">
+        <Label>(2)</Label>
+        <Text>The Chair is a non-voting member of the OOCHSC.</Text>
+      </Subsection>
+      <Subsection id="s5_3" pinpoint="s 5(3)">
+        <Label>(3)</Label>
+        <Text>A tie vote on a matter is deemed to be a vote against the matter.</Text>
+      </Subsection>
+      <Subsection id="s5_4" pinpoint="s 5(4)">
+        <Label>(4)</Label>
+        <Text>A decision made by the majority of the members of the OOCHSC who are present at a meeting is, if the members present constitute a quorum, deemed to be a decision of the OOCHSC.</Text>
+      </Subsection>
+    </Section>
+    <Section id="s6" num="6" pinpoint="s 6">
+      <MarginalNote>Functions of OOCHSC</MarginalNote>
+      <Label>6</Label>
+      <Subsection id="s6_1" pinpoint="s 6(1)">
+        <Label>(1)</Label>
+        <Text>The OOCHSC shall review, evaluate and decide on all applications submitted under section 2 that are declared to be complete by the Chair under section 7.</Text>
+      </Subsection>
+      <Subsection id="s6_2" pinpoint="s 6(2)">
+        <Label>(2)</Label>
+        <Text>The OOCHSC shall, on the request of the Minister,</Text>
+        <Clause id="s6_2_a" pinpoint="s 6(2)(a)">
+          <Label>(a)</Label>
+          <Text>submit reports to the Minister on its activities, and</Text>
+        </Clause>
+        <Clause id="s6_2_b" pinpoint="s 6(2)(b)">
+          <Label>(b)</Label>
+          <Text>carry out any other activities related to insured health services and insured hospital services that the Minister considers appropriate.</Text>
+        </Clause>
+      </Subsection>
+      <HistoricalNote>
+        <HistoricalNoteSubItem source="AR 78/2006 s6">Alta Reg 78/2006, s 6</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="24/2021">Alta Reg 24/2021</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="291/2025">Alta Reg 291/2025</HistoricalNoteSubItem>
+      </HistoricalNote>
+    </Section>
+    <Section id="s7" num="7" pinpoint="s 7">
+      <MarginalNote>Screening of application</MarginalNote>
+      <Label>7</Label>
+      <Subsection id="s7_1" pinpoint="s 7(1)">
+        <Label>(1)</Label>
+        <Text>When an application under section 2 is received by the OOCHSC, the Chair shall conduct an initial screening of the application to ensure that the application</Text>
+        <Clause id="s7_1_a" pinpoint="s 7(1)(a)">
+          <Label>(a)</Label>
+          <Text>was not submitted more than 365 days after the service was received,</Text>
+        </Clause>
+        <Clause id="s7_1_a.1" pinpoint="s 7(1)(a.1)">
+          <Label>(a.1)</Label>
+          <Text>was submitted on behalf of a person who is registered and eligible for coverage under the Alberta Health Care Insurance Plan,</Text>
+        </Clause>
+        <Clause id="s7_1_a.2" pinpoint="s 7(1)(a.2)">
+          <Label>(a.2)</Label>
+          <Text>was submitted by</Text>
+          <Subclause id="s7_1_a.2_i" pinpoint="s 7(1)(a.2)(i)">
+            <Label>(i)</Label>
+            <Text>a physician registered under the <XRefExternal reference-type="act">Health Professions Act</XRefExternal>, if the services are insured medical services referred to in the <XRefExternal reference-type="regulation">Medical Benefits Regulation</XRefExternal> (AR 84/2006) or insured hospital services, or</Text>
+          </Subclause>
+          <Subclause id="s7_1_a.2_ii" pinpoint="s 7(1)(a.2)(ii)">
+            <Label>(ii)</Label>
+            <Text>a dentist registered under the <XRefExternal reference-type="act">Health Professions Act</XRefExternal>, if the insured health services are oral and maxillofacial surgery services referred to in the <XRefExternal reference-type="regulation">Oral and Maxillofacial Surgery Benefits Regulation</XRefExternal> (AR 86/2006), and</Text>
+          </Subclause>
+        </Clause>
+        <Clause id="s7_1_b" pinpoint="s 7(1)(b)">
+          <Label>(b)</Label>
+          <Text>contains any other information, including health information, that the Chair considers to be required for the proper review by the OOCHSC.</Text>
+        </Clause>
+      </Subsection>
+      <Subsection id="s7_2" pinpoint="s 7(2)">
+        <Label>(2)</Label>
+        <Text>In carrying out the initial screening of an application under subsection (1), the Chair, or the person designated by the Chair for that purpose, may conduct any independent investigation that may be considered necessary in order to complete the initial screening of an application.</Text>
+      </Subsection>
+      <Subsection id="s7_3" pinpoint="s 7(3)">
+        <Label>(3)</Label>
+        <Text>After the Chair has concluded the initial screening of an application,</Text>
+        <Clause id="s7_3_a" pinpoint="s 7(3)(a)">
+          <Label>(a)</Label>
+          <Text>if the Chair is satisfied that the application meets the requirements set out in subsection (1), the Chair may declare the application complete and forward that application to the OOCHSC for review, or</Text>
+        </Clause>
+        <Clause id="s7_3_b" pinpoint="s 7(3)(b)">
+          <Label>(b)</Label>
+          <Text>if the Chair is not satisfied that the application meets the requirements set out in subsection (1), the Chair may</Text>
+          <Subclause id="s7_3_b_i" pinpoint="s 7(3)(b)(i)">
+            <Label>(i)</Label>
+            <Text>deny the application, or</Text>
+          </Subclause>
+          <Subclause id="s7_3_b_ii" pinpoint="s 7(3)(b)(ii)">
+            <Label>(ii)</Label>
+            <Text>hold the application, return a copy of the application to the applicant and provide the applicant with the opportunity to remedy a deficiency in the application.</Text>
+          </Subclause>
+        </Clause>
+      </Subsection>
+      <Subsection id="s7_4" pinpoint="s 7(4)">
+        <Label>(4)</Label>
+        <Text>The Chair shall, within 20 business days of making a decision under subsection (3), send</Text>
+        <Clause id="s7_4_a" pinpoint="s 7(4)(a)">
+          <Label>(a)</Label>
+          <Text>a written copy of its decision with reasons to the Minister, the resident and the physician or dentist who submitted the application on the resident’s or the resident’s dependant’s behalf, and</Text>
+        </Clause>
+        <Clause id="s7_4_b" pinpoint="s 7(4)(b)">
+          <Label>(b)</Label>
+          <Text>notice of the right to appeal the decision to the resident and the physician or dentist who submitted the application on the resident’s or the resident’s dependant’s behalf.</Text>
+        </Clause>
+      </Subsection>
+      <HistoricalNote>
+        <HistoricalNoteSubItem source="AR 78/2006 s7">Alta Reg 78/2006, s 7</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="80/2011">Alta Reg 80/2011</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="24/2021">Alta Reg 24/2021</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="291/2025">Alta Reg 291/2025</HistoricalNoteSubItem>
+      </HistoricalNote>
+    </Section>
+    <Section id="s8" num="8" pinpoint="s 8">
+      <MarginalNote>Review and decision of OOCHSC</MarginalNote>
+      <Label>8</Label>
+      <Subsection id="s8_1" pinpoint="s 8(1)">
+        <Label>(1)</Label>
+        <Text>Within 60 business days from the date that the Chair has declared under section 7 that an application is complete, the OOCHSC shall decide</Text>
+        <Clause id="s8_1_a" pinpoint="s 8(1)(a)">
+          <Label>(a)</Label>
+          <Text>whether the services referred to in the application are insured health services or insured hospital services,</Text>
+        </Clause>
+        <Clause id="s8_1_b" pinpoint="s 8(1)(b)">
+          <Label>(b)</Label>
+          <Text>whether to approve payment with respect to insured health services and insured hospital services received or to be received outside of Canada, and</Text>
+        </Clause>
+        <Clause id="s8_1_c" pinpoint="s 8(1)(c)">
+          <Label>(c)</Label>
+          <Text>whether, in respect of insured health services and insured hospital services received or to be received outside of Canada, to impose conditions on payment.</Text>
+        </Clause>
+      </Subsection>
+      <Subsection id="s8_2" pinpoint="s 8(2)">
+        <Label>(2)</Label>
+        <Text>In making a decision under subsection (1), the OOCHSC may not approve payment for</Text>
+        <Clause id="s8_2_a" pinpoint="s 8(2)(a)">
+          <Label>(a)</Label>
+          <Text>subsistence and accommodation costs of the person receiving insured health services or insured hospital services outside of Canada or of anyone who accompanies that person,</Text>
+        </Clause>
+        <Clause id="s8_2_b" pinpoint="s 8(2)(b)">
+          <Label>(b)</Label>
+          <Text>insured health services or insured hospital services provided outside Canada if the services are available in Canada, and</Text>
+        </Clause>
+        <Clause id="s8_2_c" pinpoint="s 8(2)(c)">
+          <Label>(c)</Label>
+          <Text>services that the OOCHSC decides are experimental or applied research.</Text>
+        </Clause>
+      </Subsection>
+      <Subsection id="s8_3" pinpoint="s 8(3)">
+        <Label>(3)</Label>
+        <Text>The OOCHSC may, if it considers it to be advisable or necessary, consult with health specialists in respect of the matter under its consideration before it renders its decision under subsection (1).</Text>
+      </Subsection>
+      <Subsection id="s8_4" pinpoint="s 8(4)">
+        <Label>(4)</Label>
+        <Text>Where the OOCHSC consults with a health specialist under subsection (3), the Minister may pay that health specialist an appropriate fee in respect of that consultation.</Text>
+      </Subsection>
+      <Subsection id="s8_5" pinpoint="s 8(5)">
+        <Label>(5)</Label>
+        <Text>The OOCHSC shall, within 20 business days of making a decision under subsection (1), send</Text>
+        <Clause id="s8_5_a" pinpoint="s 8(5)(a)">
+          <Label>(a)</Label>
+          <Text>a written copy of its decision with reasons to the Minister, the resident and the physician or dentist who submitted the application on the resident’s or the resident’s dependant’s behalf, and</Text>
+        </Clause>
+        <Clause id="s8_5_b" pinpoint="s 8(5)(b)">
+          <Label>(b)</Label>
+          <Text>notice of the right to appeal the decision to the resident and the physician or dentist who submitted the application on the resident’s or resident’s dependant’s behalf.</Text>
+        </Clause>
+      </Subsection>
+      <HistoricalNote>
+        <HistoricalNoteSubItem source="AR 78/2006 s8">Alta Reg 78/2006, s 8</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="80/2011">Alta Reg 80/2011</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="24/2021">Alta Reg 24/2021</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="291/2025">Alta Reg 291/2025</HistoricalNoteSubItem>
+      </HistoricalNote>
+    </Section>
+    <Section id="s9" num="9" pinpoint="s 9">
+      <MarginalNote>Payment by Minister</MarginalNote>
+      <Label>9</Label>
+      <Text>If the OOCHSC approves an application for payment under section 8, the Minister shall pay for those services approved by the OOCHSC.</Text>
+    </Section>
+    <Section id="s10" num="10" pinpoint="s 10">
+      <MarginalNote>Appeal of Chair or OOCHSC decision</MarginalNote>
+      <Label>10</Label>
+      <Text>The resident or a physician or dentist acting on the resident’s or resident’s dependant’s behalf may appeal a decision of the Chair under section 7 or a decision of the OOCHSC under section 8 to the Appeal Panel by submitting a notice of appeal to the Appeal Panel within 60 business days of receipt of the decision.</Text>
+      <HistoricalNote>
+        <HistoricalNoteSubItem source="AR 78/2006 s10">Alta Reg 78/2006, s 10</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="80/2011">Alta Reg 80/2011</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="24/2021">Alta Reg 24/2021</HistoricalNoteSubItem>
+      </HistoricalNote>
+    </Section>
+    <Section id="s11" num="11" pinpoint="s 11">
+      <MarginalNote>Appeal Panel</MarginalNote>
+      <Label>11</Label>
+      <Subsection id="s11_1" pinpoint="s 11(1)">
+        <Label>(1)</Label>
+        <Text>The Out-of-Country Health Services Appeal Panel established under the <XRefExternal reference-type="regulation">Alberta Health Care Insurance Regulation</XRefExternal> (AR 216/81) is continued.</Text>
+      </Subsection>
+      <Subsection id="s11_2" pinpoint="s 11(2)">
+        <Label>(2)</Label>
+        <Text>The Appeal Panel consists of 6 members appointed by the Minister, of which 4 must be physicians, one must be an ethicist and one must be a member of the general public.</Text>
+      </Subsection>
+      <Subsection id="s11_3" pinpoint="s 11(3)">
+        <Label>(3)</Label>
+        <Text>The term of the members referred to in subsection (2) shall not be more than 3 years, and those members are eligible for reappointment.</Text>
+      </Subsection>
+      <Subsection id="s11_4" pinpoint="s 11(4)">
+        <Label>(4)</Label>
+        <Text>The Minister may designate a member of the Appeal Panel as the chair and a member of the Appeal Panel as the vice-chair.</Text>
+      </Subsection>
+      <Subsection id="s11_5" pinpoint="s 11(5)">
+        <Label>(5)</Label>
+        <Text>A quorum of the Appeal Panel consists of 3 members, 2 of whom must be physicians, and one of whom must be either the ethicist or the member of the general public.</Text>
+      </Subsection>
+      <Subsection id="s11_6" pinpoint="s 11(6)">
+        <Label>(6)</Label>
+        <Text>Members of the Appeal Panel who are not employees of the Government are entitled to,</Text>
+        <Clause id="s11_6_a" pinpoint="s 11(6)(a)">
+          <Label>(a)</Label>
+          <Text>in the case of the chair who is a physician,</Text>
+          <Subclause id="s11_6_a_i" pinpoint="s 11(6)(a)(i)">
+            <Label>(i)</Label>
+            <Text>$790 for up to and including four hours in any day and $197 for each additional hour or part of an hour in the day spent on the business of the Appeal Panel, and</Text>
+          </Subclause>
+          <Subclause id="s11_6_a_ii" pinpoint="s 11(6)(a)(ii)">
+            <Label>(ii)</Label>
+            <Text>travelling and living expenses in accordance with Schedule 1, Part A of the <XRefExternal reference-type="act">Committee Remuneration Order</XRefExternal>,</Text>
+          </Subclause>
+        </Clause>
+        <Clause id="s11_6_a.1" pinpoint="s 11(6)(a.1)">
+          <Label>(a.1)</Label>
+          <Text>in the case of a member who is a physician,</Text>
+          <Subclause id="s11_6_a.1_i" pinpoint="s 11(6)(a.1)(i)">
+            <Label>(i)</Label>
+            <Text>$525 for up to and including four hours in any day and $131 for each additional hour or part of an hour in the day spent on the business of the Appeal Panel, and</Text>
+          </Subclause>
+          <Subclause id="s11_6_a.1_ii" pinpoint="s 11(6)(a.1)(ii)">
+            <Label>(ii)</Label>
+            <Text>travelling and living expenses in accordance with Schedule 1, Part A of the <XRefExternal reference-type="act">Committee Remuneration Order</XRefExternal>, and</Text>
+          </Subclause>
+        </Clause>
+        <Clause id="s11_6_b" pinpoint="s 11(6)(b)">
+          <Label>(b)</Label>
+          <Text>in the case of a member who is not a physician,</Text>
+          <Subclause id="s11_6_b_i" pinpoint="s 11(6)(b)(i)">
+            <Label>(i)</Label>
+            <Text>remuneration in accordance with the <XRefExternal reference-type="act">Committee Remuneration Order</XRefExternal> at 1.5 times the rate set out in Schedule 1, Part A of that Order, and</Text>
+          </Subclause>
+          <Subclause id="s11_6_b_ii" pinpoint="s 11(6)(b)(ii)">
+            <Label>(ii)</Label>
+            <Text>travelling and living expenses in accordance with Schedule 1, Part A of the <XRefExternal reference-type="act">Committee Remuneration Order</XRefExternal>.</Text>
+          </Subclause>
+        </Clause>
+      </Subsection>
+      <HistoricalNote>
+        <HistoricalNoteSubItem source="AR 78/2006 s11">Alta Reg 78/2006, s 11</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="240/2008">Alta Reg 240/2008</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="69/2009">Alta Reg 69/2009</HistoricalNoteSubItem>
+      </HistoricalNote>
+    </Section>
+    <Section id="s12" num="12" pinpoint="s 12">
+      <MarginalNote>Majority decision</MarginalNote>
+      <Label>12</Label>
+      <Subsection id="s12_1" pinpoint="s 12(1)">
+        <Label>(1)</Label>
+        <Text>The chair and the vice-chair of the Appeal Panel are voting members of the Appeal Panel.</Text>
+      </Subsection>
+      <Subsection id="s12_2" pinpoint="s 12(2)">
+        <Label>(2)</Label>
+        <Text>A decision of the majority of the members of the Appeal Panel who review the appeal is deemed to be a decision of the Appeal Panel.</Text>
+      </Subsection>
+      <Subsection id="s12_3" pinpoint="s 12(3)">
+        <Label>(3)</Label>
+        <Text>A tie vote on a matter is deemed to be a vote against the matter.</Text>
+      </Subsection>
+    </Section>
+    <Section id="s13" num="13" pinpoint="s 13">
+      <MarginalNote>Appeal Panel reviews of Chair decisions</MarginalNote>
+      <Label>13</Label>
+      <Subsection id="s13_1" pinpoint="s 13(1)">
+        <Label>(1)</Label>
+        <Text>The Appeal Panel shall review the application and the decision of the Chair made under section 7 if a notice of appeal is received within 60 business days of the appellant receiving the decision under section 7.</Text>
+      </Subsection>
+      <Subsection id="s13_2" pinpoint="s 13(2)">
+        <Label>(2)</Label>
+        <Text>In reviewing a decision of the Chair, the Appeal Panel shall review only the application, the written decision and reasons and the matters before the Chair, and shall not review any new evidence.</Text>
+      </Subsection>
+      <Subsection id="s13_3" pinpoint="s 13(3)">
+        <Label>(3)</Label>
+        <Text>An appeal must be reviewed and a decision made within 60 business days of receipt of a notice of appeal.</Text>
+      </Subsection>
+      <Subsection id="s13_4" pinpoint="s 13(4)">
+        <Label>(4)</Label>
+        <Text>The Appeal Panel may confirm the decision of the Chair or, if the Appeal Panel determines that the Chair erred in its decision, return the application to the Chair for reconsideration in accordance with the directions of the Appeal Panel.</Text>
+      </Subsection>
+      <Subsection id="s13_5" pinpoint="s 13(5)">
+        <Label>(5)</Label>
+        <Text>The Appeal Panel shall, within 20 business days of making a decision under this section, send a copy of its decision with reasons to</Text>
+        <Clause id="s13_5_a" pinpoint="s 13(5)(a)">
+          <Label>(a)</Label>
+          <Text>the Minister,</Text>
+        </Clause>
+        <Clause id="s13_5_b" pinpoint="s 13(5)(b)">
+          <Label>(b)</Label>
+          <Text>each member of the OOCHSC,</Text>
+        </Clause>
+        <Clause id="s13_5_c" pinpoint="s 13(5)(c)">
+          <Label>(c)</Label>
+          <Text>the resident, and</Text>
+        </Clause>
+        <Clause id="s13_5_d" pinpoint="s 13(5)(d)">
+          <Label>(d)</Label>
+          <Text>if the notice of appeal was submitted by a physician or dentist on the resident’s or resident’s dependant’s behalf, that physician or dentist.</Text>
+        </Clause>
+      </Subsection>
+      <HistoricalNote>
+        <HistoricalNoteSubItem source="AR 78/2006 s13">Alta Reg 78/2006, s 13</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="80/2011">Alta Reg 80/2011</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="24/2021">Alta Reg 24/2021</HistoricalNoteSubItem>
+      </HistoricalNote>
+    </Section>
+    <Section id="s13.01" num="13.01" pinpoint="s 13.01">
+      <MarginalNote>Appeal Panel reviews of OOCHSC decisions</MarginalNote>
+      <Label>13.01</Label>
+      <Subsection id="s13.01_1" pinpoint="s 13.01(1)">
+        <Label>(1)</Label>
+        <Text>The Appeal Panel shall review the application and a decision of the OOCHSC if a notice of appeal is received within 60 business days of the appellant receiving the decision under section 8(5).</Text>
+      </Subsection>
+      <Subsection id="s13.01_2" pinpoint="s 13.01(2)">
+        <Label>(2)</Label>
+        <Text>In reviewing the OOCHSC’s decision, the Appeal Panel shall review only the application, the written decision and reasons and the matters before the OOCHSC, and shall not review any new evidence.</Text>
+      </Subsection>
+      <Subsection id="s13.01_3" pinpoint="s 13.01(3)">
+        <Label>(3)</Label>
+        <Text>An appeal must be reviewed and a decision made within 60 business days of receipt of a notice of appeal.</Text>
+      </Subsection>
+      <Subsection id="s13.01_4" pinpoint="s 13.01(4)">
+        <Label>(4)</Label>
+        <Text>The Appeal Panel may confirm or vary the decision of the OOCHSC or substitute its decision for the OOCHSC’s decision.</Text>
+      </Subsection>
+      <Subsection id="s13.01_5" pinpoint="s 13.01(5)">
+        <Label>(5)</Label>
+        <Text>If the Appeal Panel confirms, varies or substitutes its decision for the OOCHSC’s decision regarding approving the payment of services, the Minister shall pay for those services approved by the Appeal Panel.</Text>
+      </Subsection>
+      <Subsection id="s13.01_6" pinpoint="s 13.01(6)">
+        <Label>(6)</Label>
+        <Text>The Appeal Panel shall, within 20 business days of making a decision under this section, send a copy of its decision with reasons to</Text>
+        <Clause id="s13.01_6_a" pinpoint="s 13.01(6)(a)">
+          <Label>(a)</Label>
+          <Text>the Minister,</Text>
+        </Clause>
+        <Clause id="s13.01_6_b" pinpoint="s 13.01(6)(b)">
+          <Label>(b)</Label>
+          <Text>each member of the OOCHSC,</Text>
+        </Clause>
+        <Clause id="s13.01_6_c" pinpoint="s 13.01(6)(c)">
+          <Label>(c)</Label>
+          <Text>the resident, and</Text>
+        </Clause>
+        <Clause id="s13.01_6_d" pinpoint="s 13.01(6)(d)">
+          <Label>(d)</Label>
+          <Text>if the notice of appeal was submitted by a physician or dentist on the resident’s or resident’s dependant’s behalf, that physician or dentist.</Text>
+        </Clause>
+      </Subsection>
+      <HistoricalNote>
+        <HistoricalNoteSubItem source="AR 24/2021 s8">Alta Reg 24/2021, s 8</HistoricalNoteSubItem>
+      </HistoricalNote>
+    </Section>
+    <Section id="s13.1" num="13.1" pinpoint="s 13.1">
+      <MarginalNote>Transitional</MarginalNote>
+      <Label>13.1</Label>
+      <Subsection id="s13.1_1" pinpoint="s 13.1(1)">
+        <Label>(1)</Label>
+        <Text>Where</Text>
+        <Clause id="s13.1_1_a" pinpoint="s 13.1(1)(a)">
+          <Label>(a)</Label>
+          <Text>a person has</Text>
+          <Subclause id="s13.1_1_a_i" pinpoint="s 13.1(1)(a)(i)">
+            <Label>(i)</Label>
+            <Text>made an application to the OOCHSC, or</Text>
+          </Subclause>
+          <Subclause id="s13.1_1_a_ii" pinpoint="s 13.1(1)(a)(ii)">
+            <Label>(ii)</Label>
+            <Text>submitted a notice of appeal to the Appeal Panel,</Text>
+          </Subclause>
+          <ContinuedText>and a decision has not been rendered respecting the application or notice of appeal on the coming into force of this section, or</ContinuedText>
+        </Clause>
+        <Clause id="s13.1_1_b" pinpoint="s 13.1(1)(b)">
+          <Label>(b)</Label>
+          <Text>the time for submitting a notice of appeal has not expired on the coming into force of this section,</Text>
+        </Clause>
+        <ContinuedText>the application or appeal, if any, must be dealt with or continue to be dealt with in accordance with this Regulation as it read immediately before August 1, 2011.</ContinuedText>
+      </Subsection>
+      <Subsection id="s13.1_2" pinpoint="s 13.1(2)">
+        <Label>(2)</Label>
+        <Text>Where, prior to the coming into force of this subsection,</Text>
+        <Clause id="s13.1_2_a" pinpoint="s 13.1(2)(a)">
+          <Label>(a)</Label>
+          <Text>a person</Text>
+          <Subclause id="s13.1_2_a_i" pinpoint="s 13.1(2)(a)(i)">
+            <Label>(i)</Label>
+            <Text>who is a physician registered under the <XRefExternal reference-type="act">Health Professions Act</XRefExternal> or a dentist registered under the <XRefExternal reference-type="act">Health Professions Act</XRefExternal> has made an application to the OOCHSC, or</Text>
+          </Subclause>
+          <Subclause id="s13.1_2_a_ii" pinpoint="s 13.1(2)(a)(ii)">
+            <Label>(ii)</Label>
+            <Text>has submitted a notice of appeal to the Appeal Panel,</Text>
+          </Subclause>
+        </Clause>
+        <ContinuedText>and a decision, other than a decision by the Chair to forward the application to the OOCHSC, has not been rendered respecting the application, or a decision has not been made by the Appeal Panel respecting the notice of appeal, or</ContinuedText>
+        <Clause id="s13.1_2_b" pinpoint="s 13.1(2)(b)">
+          <Label>(b)</Label>
+          <Text>the time for submitting a notice of appeal has not expired,</Text>
+        </Clause>
+        <ContinuedText>the application or appeal, if any, must be dealt with or continue to be dealt with in accordance with this Regulation as it read immediately before the coming into force of this subsection.</ContinuedText>
+      </Subsection>
+      <Subsection id="s13.1_3" pinpoint="s 13.1(3)">
+        <Label>(3)</Label>
+        <Text>For greater certainty,</Text>
+        <Clause id="s13.1_3_a" pinpoint="s 13.1(3)(a)">
+          <Label>(a)</Label>
+          <Text>section 10 does not apply with respect to a decision of the Chair under section 7 if the application was received prior to the coming into force of this subsection, and</Text>
+        </Clause>
+        <Clause id="s13.1_3_b" pinpoint="s 13.1(3)(b)">
+          <Label>(b)</Label>
+          <Text>Section 13 does not apply with respect to a decision of the Chair if the application was received prior to the coming into force of this subsection.</Text>
+        </Clause>
+      </Subsection>
+      <HistoricalNote>
+        <HistoricalNoteSubItem source="AR 80/2011 s7">Alta Reg 80/2011, s 7</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="24/2021">Alta Reg 24/2021</HistoricalNoteSubItem>
+      </HistoricalNote>
+    </Section>
+    <Section id="s14" num="14" pinpoint="s 14">
+      <MarginalNote>Expiry</MarginalNote>
+      <Label>14</Label>
+      <Text>For the purpose of ensuring that this Regulation is reviewed for ongoing relevancy and necessity, with the option that it may be repassed in its present or an amended form following a review, this Regulation expires on November 30, 2028.</Text>
+      <HistoricalNote>
+        <HistoricalNoteSubItem source="AR 78/2006 s14">Alta Reg 78/2006, s 14</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="5/2016">Alta Reg 5/2016</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="135/2017">Alta Reg 135/2017</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="24/2021">Alta Reg 24/2021</HistoricalNoteSubItem>
+        <HistoricalNoteSubItem source="262/2022">Alta Reg 262/2022</HistoricalNoteSubItem>
+      </HistoricalNote>
+    </Section>
+  </Body>
+</Regulation>
